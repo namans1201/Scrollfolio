@@ -1,75 +1,74 @@
 # Scrollfolio
 
-A scroll-animated portfolio built with React, TypeScript and Vite.
+A portfolio that builds itself as you scroll. A full-screen desk scene narrows to an avatar, then a 5 × 3 wall of projects forms around it.
 
-Scroll through a subgrid photo wall of projects that transitions from a
-full-viewport hero image down to a 5x3 grid of project cards. Each card links to
-its GitHub repository. The animation is driven entirely by CSS scroll-driven
-animations (`animation-timeline`, `view-timeline`, `animation-range`), with GSAP
-ScrollTrigger as a fallback for browsers that do not yet support the spec.
+**[See it live → projectlibrary.indevs.in](https://projectlibrary.indevs.in)**
 
-## Stack
+![Scrollfolio's opening scene: an illustrated avatar working on a laptop at a desk](docs/screenshots/hero.jpg)
 
-- React 19 with TypeScript
-- Vite
-- CSS scroll-driven animations and subgrid
-- GSAP ScrollTrigger, fallback only
+## How it flows
 
-## Structure
+![Four stages of the scroll animation, from desk scene to finished project wall](docs/screenshots/flow.jpg)
 
-```
-src/
-  App.tsx
-  data.ts          project list and metadata
-  components/
-  hooks/           including usePlaybook
-  styles/          including playbook.css
-public/images/     project thumbnails
-```
+1. **Open.** The desk scene fills the screen.
+2. **Narrow.** The scene closes in on the avatar, then the background fades away.
+3. **Reveal.** Three layers of project cards fade and scale in, each with its own easing.
+4. **Settle.** The avatar takes the centre cell of the finished wall, surrounded by 14 projects.
 
-## Dev
+Every project card opens its GitHub repository and shows its name on hover or keyboard focus. Hovering over the avatar flips it to show my GitHub accounts:
+
+![The avatar card flipped to show GitHub profile links](docs/screenshots/flip.jpg)
+
+## Features
+
+- **Driven by CSS.** The scroll position controls the animation through `view-timeline`, `animation-timeline` and `animation-range`.
+- **Works without them too.** Browsers that don't support scroll-driven animations get a GSAP ScrollTrigger version.
+- **Respects reduced motion.** The scroll animation and ink trail are off for visitors who ask for less motion.
+- **Light and dark.** Colours follow the system theme.
+- **Ink cursor.** The pointer leaves an ink trail, drawn with WebGL through OGL.
+
+**Built with** React 19, TypeScript, Vite, CSS subgrid, GSAP, OGL and Vercel Speed Insights.
+
+## Run it locally
 
 ```bash
+git clone https://github.com/namans1201/Scrollfolio.git
+cd Scrollfolio
 npm install
 npm run dev
 ```
 
-## Build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Serves the production build |
+| `npm run lint` | Runs ESLint |
 
-```bash
-npm run build
+## Add or change a project
+
+1. Put the card image in `public/images/`.
+2. Edit its entry in [`src/data.ts`](src/data.ts):
+
+```ts
+{
+  src: '/images/my-project.jpg',
+  href: 'https://github.com/username/my-project',
+  name: 'my-project',
+}
 ```
 
-## Branches
+The three layers hold 6, 6 and 2 projects. Replace an entry rather than adding one, so the 5 × 3 grid stays full.
 
-This repository has 11 branches, but only `main` carries current work. Every
-other branch is a historical checkpoint: each is **0 commits ahead** of `main`
-and between 12 and 31 commits behind it. Nothing is stranded on any of them.
+## Where things are
 
-| Branch | Head | Last commit | Behind `main` | What it was |
-| --- | --- | --- | --- | --- |
-| `main` (default) | `035c9a14` | 2026-06-23 | baseline | Latest. 33 commits. Tip commit "Update data.ts". Most recent substantive change replaced the water-logger project entry with nourishcue and refreshed its thumbnail. |
-| `prod-final` | `5b57cb00` | 2026-06-16 | 12 | Closest checkpoint to `main`, differing in only 3 files (6 insertions, 6 deletions). Tip commit "Card label". This is the branch that was repeatedly merged into `main` through pull requests 5 through 8. |
-| `prod3` | `28e0cd89` | 2026-06-13 | 20 | Checkpoint at "Images fix". Differs by 16 files. |
-| `vercel/install-vercel-speed-insights-t5b3bp` | `c29416cd` | 2026-06-13 | 21 | Vercel bot branch, 1 commit ahead of its base, adding Vercel Speed Insights configuration across 3 files (42 insertions). Never merged. Differs from `main` by 19 files. |
-| `prod2` | `547b5b68` | 2026-06-13 | 23 | Checkpoint at "Prod-ready". Differs by 19 files. |
-| `prod` | `3488722c` | 2026-06-13 | 24 | Checkpoint at "Tab fix". Differs by 47 files. |
-| `best5` | `6365405d` | 2026-06-13 | 26 | Checkpoint at "Almost". Differs by 49 files. |
-| `best4` | `9104b81e` | 2026-06-13 | 27 | Checkpoint at "Fixed". Differs by 53 files. |
-| `scroll-best3` | `76fca8c3` | 2026-06-13 | 28 | Scroll-animation iteration at "Fixed". Differs by 53 files. |
-| `scroll-best2` | `d8ea55fc` | 2026-06-12 | 29 | Scroll-animation iteration at "Curves". Differs by 53 files. |
-| `scroll-best1` | `5739a99b` | 2026-06-12 | 31 | Earliest scroll-animation iteration, at "Fixed". Differs by 53 files. |
+| File | Contents |
+|---|---|
+| [`src/data.ts`](src/data.ts) | Projects, hero images and GitHub accounts |
+| [`src/styles/playbook.css`](src/styles/playbook.css) | Scroll timelines, grid and card styles |
+| [`src/hooks/usePlaybook.ts`](src/hooks/usePlaybook.ts) | Hero alignment and the GSAP fallback |
+| [`src/components/InkCursor.tsx`](src/components/InkCursor.tsx) | The ink trail |
 
-**Latest branch: `main`**, 2026-06-23, and it is a strict superset of every
-branch except the Vercel bot branch.
+## Where it started
 
-The naming records the development order: `scroll-best1` through `scroll-best3`
-were scroll-animation experiments, `best4` and `best5` continued the tuning,
-then `prod` through `prod-final` were release candidates. All of that work landed
-in `main`.
-
-Because every one of these branches is fully contained in `main`, the nine
-`scroll-best*`, `best*` and `prod*` branches can be deleted without losing
-anything. The only branch holding unique commits is the Vercel bot branch, whose
-sole contribution is Speed Insights configuration; either merge that or delete it
-too.
+Scrollfolio grew out of [projects-library](https://github.com/Namans12/projects-library), which keeps the original version. All current work happens here on `main`, and Vercel deploys it to the live site.
