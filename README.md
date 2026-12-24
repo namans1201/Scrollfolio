@@ -71,4 +71,4 @@ The three layers hold 6, 6 and 2 projects. Replace an entry rather than adding o
 
 ## Where it started
 
-Scrollfolio grew out of [projects-library](https://github.com/Namans12/projects-library), which keeps the original version. All current work happens here on `main`, and Vercel deploys it to the live site.
+The original version is kept on the [`v1`](https://github.com/namans1201/Scrollfolio/tree/v1) branch, with its own README and screenshots. All current work happens on `main`, which Vercel deploys to the live site. The two branches have separate histories, so `v1` should not be merged into `main`.
