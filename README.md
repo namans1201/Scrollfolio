@@ -1,9 +1,9 @@
-# projects-library
+# Scrollfolio v1
 
-The original version of my scroll-driven portfolio wall. A full-screen avatar shrinks into the centre of a 5 × 3 grid of projects as you scroll, using CSS scroll-driven animations.
+The original version of Scrollfolio, my scroll-driven portfolio wall. A full-screen avatar shrinks into the centre of a 5 × 3 grid of projects as you scroll, using CSS scroll-driven animations.
 
-> **This project continues as [Scrollfolio](https://github.com/namans1201/Scrollfolio).**
-> See the finished version live at **[projectlibrary.indevs.in](https://projectlibrary.indevs.in)**. This repository keeps the first version as it was; new work happens in Scrollfolio.
+> **You're on the `v1` branch, which keeps the first version as it was.**
+> The current version is on [`main`](https://github.com/namans1201/Scrollfolio/tree/main) and live at **[projectlibrary.indevs.in](https://projectlibrary.indevs.in)**. The two branches have separate histories, so `v1` should not be merged into `main`.
 
 ## How it flows
 
@@ -18,20 +18,20 @@ Once the wall has settled, hovering over the avatar flips it to show my GitHub a
 
 ![The avatar card flipped to show GitHub profile links](docs/screenshots/flip.jpg)
 
-## From projects-library to Scrollfolio
+## From v1 to the current version
 
 ```mermaid
 flowchart LR
-    A["projects-library<br/>avatar card shrinks into the grid"] --> B["Landscape desk scene<br/>narrows to the avatar"]
-    B --> C["Scrollfolio<br/>tuned, optimised and deployed"]
+    A["v1<br/>avatar card shrinks into the grid"] --> B["Landscape desk scene<br/>narrows to the avatar"]
+    B --> C["main<br/>tuned, optimised and deployed"]
     C --> D["projectlibrary.indevs.in"]
 ```
 
-The landscape hero was first built here, then became Scrollfolio's first commit.
+This version was originally a separate repository called `projects-library`. Its landscape hero became the first commit on `main`.
 
-![projects-library and Scrollfolio compared at the start and end of the scroll](docs/screenshots/compare.jpg)
+![v1 and the current version compared at the start and end of the scroll](docs/screenshots/compare.jpg)
 
-| | projects-library | Scrollfolio |
+| | v1 | Current version |
 |---|---|---|
 | Opening | Avatar on a plain card | Full desk scene that narrows to the avatar |
 | Project names | Not shown on the cards | Shown on hover or keyboard focus |
@@ -51,8 +51,8 @@ A small React hook measures the screen to set the hero's starting size, and mark
 ## Run it locally
 
 ```bash
-git clone https://github.com/Namans12/projects-library.git
-cd projects-library
+git clone --branch v1 --single-branch https://github.com/namans1201/Scrollfolio.git
+cd Scrollfolio
 npm install
 npm run dev
 ```
