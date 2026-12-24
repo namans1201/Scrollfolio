@@ -1,108 +1,74 @@
 # projects-library
 
-A scroll-driven portfolio wall. A full-viewport hero image shrinks into a 5×3 grid of project cards as you scroll — animated entirely by CSS scroll-driven animations, with GSAP only as a fallback.
+The original version of my scroll-driven portfolio wall. A full-screen avatar shrinks into the centre of a 5 × 3 grid of projects as you scroll, using CSS scroll-driven animations.
 
-## Overview
+> **This project continues as [Scrollfolio](https://github.com/namans1201/Scrollfolio).**
+> See the finished version live at **[projectlibrary.indevs.in](https://projectlibrary.indevs.in)**. This repository keeps the first version as it was; new work happens in Scrollfolio.
 
-The point of this project is the technique. Rather than listening to scroll events in JavaScript and imperatively setting styles, the animation is declared in CSS using the [scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline) spec — `animation-timeline`, `view-timeline`, and `animation-range`. The browser runs it off the main thread, so it stays smooth under load.
+## How it flows
 
-Each card in the resulting grid links to its GitHub repository. CSS subgrid keeps the layers aligned as they resolve into the final layout.
+![Four stages of the scroll animation, from full-screen avatar to finished project wall](docs/screenshots/flow.jpg)
 
-GSAP ScrollTrigger is wired up as a fallback for browsers that don't support the spec yet — it is not the primary path.
+1. **Open.** The avatar card fills the screen.
+2. **Scroll.** The card shrinks towards the centre cell of the grid.
+3. **Reveal.** Three layers of project cards fade and scale in around it, each with its own easing.
+4. **Settle.** The wall is complete: 14 projects plus the avatar. Every project card opens its GitHub repository.
 
-## Features
+Once the wall has settled, hovering over the avatar flips it to show my GitHub accounts:
 
-- Hero-to-grid transition driven purely by scroll position
-- CSS subgrid layout for the 5×3 wall
-- Three image layers plus a central "scaler" hero image
-- Every card links to its repo
-- GSAP ScrollTrigger fallback for unsupported browsers
-- No scroll event listeners in the primary path
+![The avatar card flipped to show GitHub profile links](docs/screenshots/flip.jpg)
 
-## Tech Stack
+## From projects-library to Scrollfolio
 
-React 19 · TypeScript · Vite · CSS scroll-driven animations + subgrid · GSAP ScrollTrigger (fallback only)
+```mermaid
+flowchart LR
+    A["projects-library<br/>avatar card shrinks into the grid"] --> B["Landscape desk scene<br/>narrows to the avatar"]
+    B --> C["Scrollfolio<br/>tuned, optimised and deployed"]
+    C --> D["projectlibrary.indevs.in"]
+```
 
-## Browser support
+The landscape hero was first built here, then became Scrollfolio's first commit.
 
-Scroll-driven animations are supported in Chromium 115+ and Safari 26+. Firefox requires `layout.css.scroll-driven-animations.enabled`. Elsewhere the GSAP fallback takes over — visually equivalent, but running on the main thread.
+![projects-library and Scrollfolio compared at the start and end of the scroll](docs/screenshots/compare.jpg)
 
-## Prerequisites
+| | projects-library | Scrollfolio |
+|---|---|---|
+| Opening | Avatar on a plain card | Full desk scene that narrows to the avatar |
+| Project names | Not shown on the cards | Shown on hover or keyboard focus |
+| Cursor | Default | Ink trail drawn with WebGL |
+| Images | PNG | Compressed JPG and WebP |
+| Production build | about 41 MB | about 4 MB |
+| Status | Kept as the original version | Live and current |
 
-- Node.js 18+ and npm
+## How it works
 
-## Installation
+The animation is declared in CSS with `view-timeline`, `animation-timeline` and `animation-range`, so the scroll position drives it directly. Subgrid keeps the three layers aligned to the same 5 × 3 grid. In browsers without scroll-driven animations, GSAP ScrollTrigger plays an equivalent version.
+
+A small React hook measures the screen to set the hero's starting size, and marks when the wall has settled so the card can't flip mid-scroll.
+
+**Built with** React 19, TypeScript, Vite, CSS scroll-driven animations, CSS subgrid and GSAP.
+
+## Run it locally
 
 ```bash
 git clone https://github.com/Namans12/projects-library.git
 cd projects-library
 npm install
-```
-
-## Usage
-
-```bash
 npm run dev
 ```
 
-| Command | Does |
+| Command | What it does |
 |---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Serve the build |
-| `npm run lint` | ESLint |
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Serves the production build |
+| `npm run lint` | Runs ESLint |
 
-## Adding or changing projects
+## Where things are
 
-Everything is in [`src/data.ts`](src/data.ts). It exports `layers` — an array of three arrays, one per subgrid layer:
-
-```ts
-export interface Project {
-  src: string    // image path under public/images/
-  href: string   // GitHub URL
-  name: string   // label
-}
-```
-
-To add a project: drop a screenshot in `public/images/`, add an entry to the appropriate layer, and keep the layer sizes balanced so the 5×3 grid stays full.
-
-## Project Structure
-
-```
-src/
-  main.tsx              entry point
-  App.tsx               layout and layer composition
-  data.ts               project list — the only file you normally edit
-  hooks/
-    usePlaybook.ts      animation orchestration and fallback detection
-  styles/
-    playbook.css        scroll-driven animation definitions
-  assets/
-public/
-  images/               project screenshots
-```
-
-The interesting code is `styles/playbook.css` — that is where the timelines and ranges are declared.
-
-## Notes
-
-- The package is named `scroll-airplane` internally, from an earlier iteration
-- Screenshots are committed rather than generated, so they need refreshing when a project's UI changes
-- Default branch is `main`
-
-## Branches
-
-| Branch | Date | Ahead | Contents |
-|---|---|---|---|
-| `main` *(default)* | 2026-06-12 | — | Current |
-| `scroll` | 2026-06-12 | +1 | Scroll-driven hero where a landscape scene narrows and aligns into the avatar grid card — 10 files, +258/−31, plus `hero-scene.png` and `avatar-figure.png` |
-
-`scroll` extends the hero-to-grid transition this project is built around. Small and self-contained.
-
-## Related Repositories
-
-| Repo | Relationship |
+| File | Contents |
 |---|---|
-| [`projects-web`](https://github.com/Namans12/projects-web) | Similar name, different project — a vanilla-TypeScript project showcase with no React |
-| [`Portfolio_resume`](https://github.com/Namans12/Portfolio_resume) | Personal portfolio site |
-| [`resume-hero`](https://github.com/Namans12/resume-hero) | Animated hero section experiment |
+| [`src/data.ts`](src/data.ts) | The project list, in three layers |
+| [`src/styles/playbook.css`](src/styles/playbook.css) | The scroll timelines and grid |
+| [`src/hooks/usePlaybook.ts`](src/hooks/usePlaybook.ts) | Hero sizing and the GSAP fallback |
+| [`src/App.tsx`](src/App.tsx) | Page layout |
