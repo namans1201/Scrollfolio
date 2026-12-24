@@ -23,8 +23,8 @@ export const layers: Project[][] = [
     },
     {
       src: '/images/projects-web.jpg',
-      href: 'https://github.com/Namans12/projects-web',
-      name: 'projects-web',
+      href: 'https://github.com/Namans12/RepoDeck',
+      name: 'RepoDeck',
     },
     {
       src: '/images/musicpipeline--best.jpg',
